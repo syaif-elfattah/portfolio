@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syaifullah Abdul Fattah — Full-Stack Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0E1A2E;
+    --navy-soft: #16243C;
+    --paper: #F6F2E9;
+    --paper-dim: #EDE7D8;
+    --gold: #D6A24E;
+    --gold-bright: #E8B968;
+    --ink: #1B2434;
+    --ink-soft: #4A5468;
+    --line: rgba(14, 26, 46, 0.12);
+    --line-dark: rgba(246, 242, 233, 0.16);
+
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  @media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+  }
+
+  /* ---------- Eyebrow / labels ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 56px 0 88px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -160px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214,162,78,0.16), transparent 70%);
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-top .eyebrow.right { color: rgba(246,242,233,0.55); }
+  .hero-top .eyebrow.right::before { background: rgba(246,242,233,0.55); }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(48px, 8vw, 92px);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-bright);
+  }
+
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin: 22px 0 28px;
+  }
+
+  .hero-desc {
+    max-width: 540px;
+    font-size: 18px;
+    color: rgba(246,242,233,0.8);
+    line-height: 1.6;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line-dark);
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .hero-contact {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: rgba(246,242,233,0.65);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .hero-contact a { color: rgba(246,242,233,0.9); text-decoration: none; border-bottom: 1px solid rgba(246,242,233,0.3); white-space: nowrap; }
+  .hero-contact a:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
+
+  .hero-index {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: rgba(246,242,233,0.5);
+    text-align: right;
+  }
+  .hero-index span { color: var(--gold-bright); }
+
+  /* ---------- ABOUT ---------- */
+  .about {
+    padding: 88px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  .about-heading {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4vw, 42px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 14px 0 22px;
+    max-width: 480px;
+  }
+
+  .about-lead {
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .skills-block { margin-top: 36px; }
+  .skills-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .skill-pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    color: var(--ink);
+    background: var(--paper-dim);
+  }
+
+  .side-card {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 32px;
+    border-radius: 4px;
+    align-self: start;
+  }
+  .side-card-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 14px;
+  }
+  .side-card-row:last-child { border-bottom: none; }
+  .side-card-row .k {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(246,242,233,0.5);
+  }
+  .side-card-row .v { text-align: right; color: var(--paper); }
+  .side-card-row .v a { color: var(--gold-bright); text-decoration: none; }
+
+  .contents-list { margin-top: 28px; }
+  .contents-item {
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 14px;
+  }
+  .contents-item:last-child { border-bottom: none; }
+  .contents-item .num { font-family: var(--font-mono); color: var(--gold-bright); font-size: 13px; }
+
+  /* ---------- PROJECTS ---------- */
+  .project {
+    padding: 96px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .project:last-of-type { border-bottom: none; }
+
+  .project-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .project-status {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--gold);
+    color: var(--navy);
+    background: rgba(214,162,78,0.18);
+    white-space: nowrap;
+  }
+
+  .project-title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 600;
+    margin: 16px 0 10px;
+    line-height: 1.05;
+  }
+
+  .project-subtitle {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  /* Gallery: browser-chrome mockup with multiple shots */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 44px;
+  }
+  .gallery.two-up { grid-template-columns: repeat(2, 1fr); }
+
+  @media (max-width: 760px) {
+    .gallery, .gallery.two-up { grid-template-columns: 1fr; }
+  }
+
+  .shot {
+    background: var(--navy);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 18px 36px -18px rgba(14,26,46,0.35);
+    border: 1px solid var(--line);
+  }
+  .shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    background: var(--navy-soft);
+  }
+  .shot-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(246,242,233,0.25); }
+  .shot-url {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: rgba(246,242,233,0.45);
+    margin-left: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .shot-body {
+    aspect-ratio: 16/10;
+    background:
+      repeating-linear-gradient(45deg, rgba(246,242,233,0.04) 0, rgba(246,242,233,0.04) 1px, transparent 1px, transparent 14px),
+      var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+  }
+  .shot-body img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--navy);
+  }
+  .shot-placeholder {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(246,242,233,0.4);
+    text-align: center;
+    line-height: 1.6;
+    border: 1px dashed rgba(246,242,233,0.25);
+    border-radius: 6px;
+    padding: 18px 14px;
+  }
+  .shot-placeholder b { display: block; color: rgba(246,242,233,0.65); font-size: 12px; margin-bottom: 4px; font-family: var(--font-body); font-weight: 500; }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 56px;
+  }
+  @media (max-width: 800px) {
+    .project-body { grid-template-columns: 1fr; gap: 36px; }
+  }
+
+  .project-text p {
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 26px;
+    max-width: 540px;
+  }
+
+  .block-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-bottom: 12px;
+    display: block;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+    width: fit-content;
+  }
+
+  .feature-list { list-style: none; margin-top: 4px; }
+  .feature-list li {
+    font-size: 15.5px;
+    color: var(--ink);
+    padding: 10px 0 10px 24px;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .feature-list li:first-child { padding-top: 0; }
+  .feature-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .meta-card {
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px;
+    align-self: start;
+  }
+  .meta-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .meta-row:first-child { padding-top: 0; }
+  .meta-k {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .meta-v { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .meta-v a { color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--gold); }
+  .meta-v a:hover { color: var(--gold); }
+  .meta-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .meta-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+  }
+
+  /* ---------- CLOSING ---------- */
+  .closing {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 110px 0 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    bottom: -240px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214,162,78,0.14), transparent 70%);
+  }
+  .closing-content { position: relative; z-index: 2; }
+  .closing h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(32px, 5vw, 50px);
+    max-width: 620px;
+    margin: 20px auto 18px;
+    line-height: 1.15;
+  }
+  .closing p {
+    color: rgba(246,242,233,0.7);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .closing-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    margin-bottom: 60px;
+  }
+  .closing-links a {
+    color: var(--paper);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(246,242,233,0.3);
+    padding-bottom: 3px;
+  }
+  .closing-links a:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+
+  .closing-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: rgba(246,242,233,0.5);
+    border-top: 1px solid var(--line-dark);
+    padding-top: 28px;
+  }
+
+  @media print {
+    .shot-body { aspect-ratio: auto; min-height: 220px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <span class="eyebrow">PORTFOLIO — 2026</span>
+        <span class="eyebrow right">FULL-STACK DEVELOPER</span>
+      </div>
+      <h1 class="hero-name">Syaifullah<br><em>Abdul Fattah</em></h1>
+      <div class="hero-role">Software Developer — Web &amp; Full-Stack</div>
+      <p class="hero-desc">A collection of full-stack web applications I've designed, built, and deployed to production — from database architecture to live, working systems.</p>
+      <div class="hero-bottom">
+        <div class="hero-contact">
+          <a href="mailto:syaif.fattah24@gmail.com">syaif.fattah24@gmail.com</a>
+          <a href="tel:+6285156372560">+62 851-5637-2560</a>
+          <a href="https://github.com/syaif-elfattah" target="_blank">github.com/syaif-elfattah</a>
+        </div>
+        <div class="hero-index">03 PROJECTS <span>·</span> 2024 — 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--navy)">ABOUT ME</span>
+      <div class="about-grid">
+        <div>
+          <h2 class="about-heading">Building systems end-to-end, from schema to shipped product.</h2>
+          <p class="about-lead">Informatics Engineering graduate with hands-on experience across both modern (Next.js, TypeScript, Supabase/PostgreSQL) and traditional (PHP/CodeIgniter, MySQL) full-stack development — from system architecture to production deployment. Currently working as a Digital Solutions Developer, building production web systems for an educational institution.</p>
+
+          <div class="skills-block">
+            <div class="skills-label">Core Skills</div>
+            <div class="skills-row">
+              <span class="skill-pill">Next.js / React</span>
+              <span class="skill-pill">TypeScript / Node.js</span>
+              <span class="skill-pill">RESTful APIs</span>
+              <span class="skill-pill">PostgreSQL / Supabase</span>
+              <span class="skill-pill">PHP / CodeIgniter</span>
+              <span class="skill-pill">MySQL</span>
+              <span class="skill-pill">Tailwind CSS</span>
+              <span class="skill-pill">Git / CI-CD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-card-row"><span class="k">Email</span><span class="v"><a href="mailto:syaif.fattah24@gmail.com">syaif.fattah24@gmail.com</a></span></div>
+          <div class="side-card-row"><span class="k">Phone</span><span class="v">+62 851-5637-2560</span></div>
+          <div class="side-card-row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/syaif-elfattah" target="_blank">github.com/syaif-elfattah</a></span></div>
+          <div class="side-card-row"><span class="k">Location</span><span class="v">Kudus, Central Java, ID</span></div>
+
+          <div class="contents-list">
+            <div class="contents-item"><span class="num">01</span><span>Maahid Survey — Performance Evaluation Platform</span></div>
+            <div class="contents-item"><span class="num">02</span><span>E-Prestasi Santri — Student Records System</span></div>
+            <div class="contents-item"><span class="num">03</span><span>E-Report Hafalan Santri — Thesis Project</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 01 — MAAHID SURVEY -->
+  <section class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" style="color:var(--navy)">PROJECT — 01</span>
+          <h2 class="project-title">Maahid Survey</h2>
+          <p class="project-subtitle">An internal admin dashboard &amp; survey platform built on Next.js (Node.js runtime), with a REST API layer for data submission and analytics</p>
+        </div>
+        <span class="project-status">ACTIVE · PRODUCTION</span>
+      </div>
+
+      <div class="gallery">
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">maahid-survey.vercel.app/dashboard</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/lCTt16a.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">maahid-survey.vercel.app/admin/questionnaires</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/hF4qb1G.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">maahid-survey.vercel.app/fill</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/vBJqomS.png" alt="Analytics dashboard">
+          </div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-text">
+          <span class="block-label">Overview</span>
+          <p>An internal admin tool used to evaluate the performance of 50+ active teachers across 23 classes, replacing a fully manual, paper-based evaluation process.</p>
+          <p><strong style="color:var(--ink)">My role:</strong> Designed and built the entire system from scratch — database schema, a REST API layer (Next.js API routes on Node.js) for the dynamic questionnaire engine and submission flow, and the analytics dashboard for administrators.</p>
+
+          <span class="block-label">Key Features</span>
+          <ul class="feature-list">
+            <li>Admin dashboard with dynamic questionnaire builder (sections, aspects, scoring subjects)</li>
+            <li>REST API endpoints for submissions, scoring, and analytics aggregation</li>
+            <li>Per-class distribution via shareable link &amp; QR code</li>
+            <li>Automatic duplicate-submission prevention</li>
+            <li>Per-teacher analytics with PDF &amp; Excel export</li>
+            <li>Direct result delivery via WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-row"><div class="meta-k">Tech Stack</div><div class="meta-tags">
+            <span class="meta-tag">Next.js</span><span class="meta-tag">Node.js</span><span class="meta-tag">TypeScript</span><span class="meta-tag">REST API</span><span class="meta-tag">Supabase</span><span class="meta-tag">PostgreSQL</span>
+          </div></div>
+          <div class="meta-row"><div class="meta-k">Scale</div><div class="meta-v">50+ teachers · 23 classes</div></div>
+          <div class="meta-row"><div class="meta-k">Live Demo</div><div class="meta-v"><a href="https://maahid-survey.vercel.app" target="_blank">maahid-survey.vercel.app</a></div></div>
+          <div class="meta-row"><div class="meta-k">Repository</div><div class="meta-v"><a href="https://github.com/syaif-elfattah" target="_blank">github.com/syaif-elfattah</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 02 — E-PRESTASI SANTRI -->
+  <section class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" style="color:var(--navy)">PROJECT — 02</span>
+          <h2 class="project-title">E-Prestasi Santri</h2>
+          <p class="project-subtitle">An internal business tool for student records, with REST endpoints powering certificate generation and reporting</p>
+        </div>
+        <span class="project-status">ACTIVE · PRODUCTION</span>
+      </div>
+
+      <div class="gallery">
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">santri-app-eta.vercel.app/admin/dashboard</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/0r8xhzF.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">santri-app-eta.vercel.app/admin/achievement</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/bl9k85L.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">santri-app-eta.vercel.app/students</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/Z70CIe4.png" alt="Analytics dashboard">
+          </div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-text">
+          <span class="block-label">Overview</span>
+          <p>An internal admin tool supporting both student achievement record-keeping and Qur'an memorization tracking, used daily for administration and reporting to parents.</p>
+          <p><strong style="color:var(--ink)">My role:</strong> Built the complete system, from database design and REST API endpoints to a fully configurable, print-ready certificate generator tailored to institutional requirements.</p>
+
+          <span class="block-label">Key Features</span>
+          <ul class="feature-list">
+            <li>Full CRUD for classes, students, achievements, and supervisors via REST endpoints</li>
+            <li>Juz selector for tracking individual memorization progress</li>
+            <li>Configurable, print-ready achievement certificates</li>
+            <li>Per-class data completion monitoring dashboard</li>
+            <li>Student class transfers with automatic renumbering</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-row"><div class="meta-k">Tech Stack</div><div class="meta-tags">
+            <span class="meta-tag">Next.js</span><span class="meta-tag">REST API</span><span class="meta-tag">Supabase</span><span class="meta-tag">Tailwind CSS</span>
+          </div></div>
+          <div class="meta-row"><div class="meta-k">Focus</div><div class="meta-v">Memorization &amp; achievement tracking</div></div>
+          <div class="meta-row"><div class="meta-k">Live Demo</div><div class="meta-v"><a href="https://santri-app-eta.vercel.app" target="_blank">santri-app-eta.vercel.app</a></div></div>
+          <div class="meta-row"><div class="meta-k">Repository</div><div class="meta-v"><a href="https://github.com/syaif-elfattah" target="_blank">github.com/syaif-elfattah</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT 03 — E-REPORT HAFALAN SANTRI -->
+  <section class="project">
+    <div class="wrap">
+      <div class="project-head">
+        <div>
+          <span class="eyebrow" style="color:var(--navy)">PROJECT — 03</span>
+          <h2 class="project-title">E-Report Hafalan Santri</h2>
+          <p class="project-subtitle">Web-based REST application for Qur'an memorization monitoring &amp; reporting, built on PHP/MySQL</p>
+        </div>
+        <span class="project-status">THESIS PROJECT · 2024</span>
+      </div>
+
+      <div class="gallery">
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">reporthafalan.test/dashboard</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/fEuC3l4.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">reporthafalan.test/Hafalan/input</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/rNpHAeC.png" alt="Analytics dashboard">
+          </div>
+        </div>
+        <div class="shot">
+          <div class="shot-bar"><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-url">reporthafalan.test/Laporan_santri</span></div>
+          <div class="shot-body">
+            <img src="https://i.imgur.com/VAo0fll.png" alt="Analytics dashboard">
+          </div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-text">
+          <span class="block-label">Problem</span>
+          <p>Manual tracking of Qur'an memorization and revision progress made consistent, accurate reporting to parents difficult.</p>
+
+          <span class="block-label">Solution</span>
+          <p>An undergraduate thesis project born directly from a real need I encountered as a Qur'an teacher — an internal admin tool that simplifies progress reporting to parents and institutional staff, built with a traditional MVC/REST structure on CodeIgniter.</p>
+
+          <span class="block-label">What I Built</span>
+          <ul class="feature-list">
+            <li>Per-student memorization &amp; revision progress tracking</li>
+            <li>Automated progress reports for parents</li>
+            <li>Resolved MySQL 8 strict mode issues in production</li>
+          </ul>
+        </div>
+
+        <div class="meta-card">
+          <div class="meta-row"><div class="meta-k">Type</div><div class="meta-v">Undergraduate Thesis</div></div>
+          <div class="meta-row"><div class="meta-k">Institution</div><div class="meta-v">Universitas Muria Kudus</div></div>
+          <div class="meta-row"><div class="meta-k">Year</div><div class="meta-v">2024</div></div>
+          <div class="meta-row"><div class="meta-k">Tech Stack</div><div class="meta-tags">
+            <span class="meta-tag">PHP / CodeIgniter 4</span><span class="meta-tag">MySQL</span><span class="meta-tag">AdminLTE</span>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <footer class="closing">
+    <div class="wrap closing-content">
+      <span class="eyebrow" style="justify-content:center; color: var(--gold-bright);">THANK YOU</span>
+      <h2>I'm open to discussing how my full-stack development experience can contribute to your team.</h2>
+      <p>Always glad to walk through any of these projects in more depth, or talk through how I'd approach something new.</p>
+      <div class="closing-links">
+        <a href="mailto:syaif.fattah24@gmail.com">syaif.fattah24@gmail.com</a>
+        <a href="tel:+6285156372560">+62 851-5637-2560</a>
+        <a href="https://github.com/syaif-elfattah" target="_blank">github.com/syaif-elfattah</a>
+      </div>
+      <div class="closing-name">Syaifullah Abdul Fattah</div>
+    </div>
+  </footer>
+
+</body>
+</html>
